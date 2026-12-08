@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Suivi Citoyen</title>
+<meta name="description" content="Que deviennent les préconisations des conventions citoyennes dans le débat public ? Traçabilité factuelle des propositions : reprises, déformées, ignorées." />
+<style>
+  :root {
+    --encre: #1a1f2e;
+    --gris: #4b5563;
+    --gris-clair: #6b7280;
+    --fond: #faf9f7;
+    --carte: #ffffff;
+    --accent: #0f4c81;
+    --accent-fonce: #0b3860;
+    --ligne: #e5e3de;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: Georgia, "Times New Roman", serif;
+    background: var(--fond);
+    color: var(--encre);
+    line-height: 1.7;
+  }
+  .sans { font-family: "Helvetica Neue", Arial, system-ui, sans-serif; }
+
+  /* ---------- bandeau ---------- */
+  header {
+    border-bottom: 1px solid var(--ligne);
+    background: var(--carte);
+  }
+  .conteneur { max-width: 880px; margin: 0 auto; padding: 0 24px; }
+  .bandeau {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 18px 0;
+  }
+  .logo { font-family: "Helvetica Neue", Arial, sans-serif; font-weight: 700; font-size: 18px; letter-spacing: .04em; color: var(--encre); text-decoration: none; }
+  .logo span { color: var(--accent); }
+  nav a {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px; color: var(--gris); text-decoration: none; margin-left: 22px;
+  }
+  nav a:hover { color: var(--accent); }
+
+  /* ---------- héros ---------- */
+  .heros { padding: 72px 0 56px; text-align: center; }
+  .heros h1 { font-size: 44px; font-weight: 700; letter-spacing: -0.01em; }
+  .heros .sous-titre {
+    font-size: 20px; color: var(--accent); margin-top: 14px; font-style: italic;
+  }
+  .filet { width: 56px; height: 3px; background: var(--accent); margin: 28px auto; border: 0; }
+
+  /* ---------- sections ---------- */
+  section { padding: 40px 0; }
+  h2 {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--gris-clair); margin-bottom: 20px;
+  }
+  .presentation p { margin-bottom: 18px; font-size: 17px; }
+  .presentation em { color: var(--encre); }
+
+  /* ---------- les trois conventions ---------- */
+  .trois { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 8px; }
+  .carte-conv {
+    background: var(--carte); border: 1px solid var(--ligne); border-radius: 8px;
+    padding: 22px 20px;
+  }
+  .carte-conv .theme {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 8px;
+  }
+  .carte-conv .nom { font-weight: 700; font-size: 16px; margin-bottom: 4px; }
+  .carte-conv .detail { font-size: 14px; color: var(--gris); }
+
+  /* ---------- chronique ---------- */
+  .chronique {
+    background: var(--carte); border: 1px solid var(--ligne); border-radius: 8px;
+    padding: 28px; display: flex; justify-content: space-between; align-items: center; gap: 24px;
+    flex-wrap: wrap;
+  }
+  .chronique .info h3 { font-size: 19px; margin-bottom: 6px; }
+  .chronique .info p { font-size: 15px; color: var(--gris); max-width: 520px; }
+  .pastille {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase;
+    color: #8a6d1a; background: #f7ecd2; border-radius: 20px; padding: 4px 12px; margin-bottom: 10px;
+  }
+
+  /* ---------- boutons ---------- */
+  .boutons { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; }
+  .bouton {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    display: inline-block; padding: 13px 26px; border-radius: 6px;
+    font-size: 15px; font-weight: 600; text-decoration: none;
+  }
+  .bouton-principal { background: var(--accent); color: #fff; }
+  .bouton-principal:hover { background: var(--accent-fonce); }
+  .bouton-secondaire { border: 1.5px solid var(--accent); color: var(--accent); }
+  .bouton-secondaire:hover { background: #eef4fa; }
+  .bouton-ligne {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    display: inline-block; font-size: 15px; font-weight: 600; color: var(--accent);
+    text-decoration: none; border-bottom: 1.5px solid var(--accent); padding-bottom: 2px;
+  }
+
+  /* ---------- formulaire newsletter ---------- */
+  .bloc-contact { background: var(--carte); border: 1px solid var(--ligne); border-radius: 8px; padding: 28px; }
+  .inf-main { max-width: 440px; }
+  .inf-main h4 { font-family: "Helvetica Neue", Arial, sans-serif; font-size: 18px; margin: 14px 0 4px; color: var(--encre); }
+  .inf-main > span { font-size: 15px; color: var(--gris); }
+  .inf-input { margin-top: 12px; }
+  .inf-input label {
+    display: block; font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 13px; font-weight: 700; color: var(--gris); margin-bottom: 5px;
+  }
+  .inf-input input {
+    width: 100%; height: 42px; padding: 0 12px;
+    font-family: "Helvetica Neue", Arial, sans-serif; font-size: 15px;
+    border: 1px solid var(--ligne); border-radius: 6px; background: #fff; color: var(--encre);
+  }
+  .inf-input input:focus { outline: 2px solid var(--accent); border-color: var(--accent); }
+  .inf-rgpd { font-size: 13px; color: var(--gris-clair); margin-top: 14px; }
+  .inf-submit-zone { margin-top: 18px; }
+  .inf-submit-zone input {
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    background: var(--accent); color: #fff; border: none; border-radius: 6px;
+    padding: 12px 28px; font-size: 15px; font-weight: 600; cursor: pointer;
+  }
+  .inf-submit-zone input:hover { background: var(--accent-fonce); }
+
+  /* ---------- pied ---------- */
+  footer {
+    border-top: 1px solid var(--ligne); margin-top: 48px; padding: 32px 0 40px;
+    font-family: "Helvetica Neue", Arial, sans-serif;
+    font-size: 14px; color: var(--gris);
+  }
+  footer .conteneur { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 720px) {
+    .heros h1 { font-size: 32px; }
+    .heros .sous-titre { font-size: 17px; }
+    .trois { grid-template-columns: 1fr; }
+    nav a { margin-left: 12px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="conteneur bandeau">
+    <a class="logo" href="#">Suivi <span>Citoyen</span></a>
+    <nav>
+      <a href="#conventions">Conventions</a>
+      <a href="#chronique">Chronique</a>
+      <a href="#contact">Contact</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <div class="conteneur">
+
+    <div class="heros">
+      <h1>Suivi Citoyen</h1>
+      <p class="sous-titre">Que deviennent les préconisations des conventions citoyennes dans le débat public&nbsp;?</p>
+    </div>
+
+    <section class="presentation" id="presentation">
+      <h2>Le projet</h2>
+      <p><em>En amont de l'élection présidentielle de 2027, trois conventions citoyennes formulent des propositions sur la démocratie, le climat et l'énergie, et les finances publiques. Ce site documente ce que les candidats, les médias et le débat public en font&nbsp;: qui les reprend, qui les déforme, qui les ignore&nbsp;— et qui ne répond pas.</em></p>
+      <p><em>Chaque affirmation est datée et sourcée&nbsp;: déclarations dans les médias, discours, programmes, débats. Les résultats sont publiés chaque mois sous forme de tableau de suivi et d'une chronique, la «&nbsp;Chronique des conventions citoyennes&nbsp;».</em></p>
+      <p><em>Suivi Citoyen est un projet indépendant et citoyen, ouvert à toute personne qui souhaite contribuer, sans affiliation politique ni financement.</em></p>
+    </section>
+
+    <section id="conventions">
+      <h2>Les trois conventions suivies</h2>
+      <div class="trois">
+        <div class="carte-conv">
+          <div class="theme">Démocratie</div>
+          <div class="nom">Convention citoyenne pour la démocratie</div>
+          <div class="detail">Portée par DemoCIS · restitution en décembre 2026</div>
+        </div>
+        <div class="carte-conv">
+          <div class="theme">Climat &amp; énergie</div>
+          <div class="nom">Assemblée citoyenne «&nbsp;Un commun accord&nbsp;»</div>
+          <div class="detail">Portée par le Shift Project (Jancovici) · restitution prévue en février 2027</div>
+        </div>
+        <div class="carte-conv">
+          <div class="theme">Finances publiques</div>
+          <div class="nom">Convention citoyenne sur les finances publiques</div>
+          <div class="detail">Portée par le CESE · avis remis au nouvel exécutif en 2027</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="chronique">
+      <h2>La publication mensuelle</h2>
+      <div class="chronique">
+        <div class="info">
+          <span class="pastille">À partir de janvier 2027</span>
+          <h3>La Chronique des conventions citoyennes</h3>
+          <p>Chaque mois, un tableau de suivi et une chronique&nbsp;: ce qui a été repris, déformé ou ignoré des préconisations&nbsp;— daté et sourcé. Retrouvez ici nos découvertes, au fil des publications.</p>
+        </div>
+        <a class="bouton-ligne" href="#" aria-disabled="true">Chronique n°1 — bientôt</a>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Suivre le projet &amp; nous contacter</h2>
+      <div class="bloc-contact">
+        <div class="boutons" style="margin-top:0">
+          <a class="bouton bouton-secondaire" href="mailto:contact@suivicitoyen.fr">Nous contacter</a>
+        </div>
+
+        <!-- ============ FORMULAIRE NEWSLETTER (Infomaniak) ============ -->
+        <form method="post" action="https://newsletter.infomaniak.com/v3/api/1/newsletters/webforms/27639/submit" class="inf-form">
+          <input type="text" name="inf_email_check" autocomplete="off" tabindex="-1" aria-hidden="true" style="display:none" />
+          <input type="text" name="website" autocomplete="off" tabindex="-1" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;" />
+          <input type="hidden" name="key" value="eyJpdiI6IlwvSzJwZnlYTkM0cGc4aEdFejdyZkJ3cWpidFBIYWpzb3VhSUFnTmJwOTE0PSIsIm1hYyI6ImFlYTcyYjVhNGQxYzE1ZTNmNGI5MTgwYjMyMmJhYjM3ZDFjNDIzZWQ5ZTMyZTY4OGYyNmRiOWVjZjc2MTM3OTAiLCJ2YWx1ZSI6IjFtbDVaOEhpV094NkdPNlRiS2pkOWk4VEhEZzdIeXY1VHRhNEROQ2ZsZWc9In0=">
+          <input type="hidden" name="webform_id" value="27639">
+          <div class="inf-main">
+            <h4>Newsletter</h4>
+            <span>Pour suivre nos découvertes, abonnez vous!</span>
+            <div class="inf-success" style="display:none">
+              <h4>Inscription validée. Un mail de confirmation vous a été envoyé. Vérifiez votre boîte mail.</h4>
+            </div>
+            <div class="inf-content">
+              <div class="inf-input">
+                <label>Email</label>
+                <input type="email" name="inf[1]" data-inf-meta="1" data-inf-error="" required="required">
+              </div>
+              <div class="inf-input">
+                <label>Prénom</label>
+                <input type="text" name="inf[2]" data-inf-meta="2" data-inf-error="" required="required">
+              </div>
+              <div class="inf-input">
+                <label>Nom</label>
+                <input type="text" name="inf[3]" data-inf-meta="3" data-inf-error="" required="required">
+              </div>
+              <div class="inf-rgpd">Votre adresse de messagerie est uniquement utilisée pour vous envoyer notre lettre d&#039;information ainsi que des informations concernant nos activités. Vous pouvez à tout moment utiliser le lien de désabonnement intégré dans chacun de nos mails.</div>
+              <script src="https://newsletter.infomaniak.com/v3/static/mcaptcha/altcha.min.js?v=1796594400" type="module"></script>
+              <altcha-widget hidelogo hidefooter floating challengeurl="https://newsletter.infomaniak.com/v3/altcha-challenge"></altcha-widget>
+              <script src="https://newsletter.infomaniak.com/v3/static/mcaptcha/altcha-index.js?v=1796594400" defer></script>
+              <script src="https://newsletter.infomaniak.com/v3/static/webform_index.js?v=1796594400"></script>
+              <div class="inf-submit-zone">
+                <input type="submit" value="Valider">
+              </div>
+            </div>
+          </div>
+        </form>
+        <!-- ============ FIN FORMULAIRE NEWSLETTER ============ -->
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>
+  <div class="conteneur">
+    <div>© 2026 Suivi Citoyen — projet indépendant et citoyen, sans affiliation politique ni financement.</div>
+    <div><a href="mailto:contact@suivicitoyen.fr">contact@suivicitoyen.fr</a></div>
+  </div>
+</footer>
+
+</body>
+</html>
